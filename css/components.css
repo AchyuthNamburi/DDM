@@ -1,0 +1,312 @@
+.glass,
+.metric-card,
+.insight-card,
+.algorithm-card,
+.control-panel,
+.pdf-viewer,
+.chart-panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.button,
+.icon-button,
+.chip,
+.tab-button {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font-weight: 800;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.8rem;
+  padding: 0.75rem 1rem;
+}
+
+.button.primary {
+  border-color: rgba(0, 255, 136, 0.36);
+  background: linear-gradient(135deg, rgba(0, 255, 136, 0.2), rgba(0, 180, 216, 0.14));
+  color: white;
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid.cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.metric-card {
+  padding: 1rem;
+  min-height: 8rem;
+}
+
+.metric-card span,
+.chart-panel span,
+.insight-card span {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.metric-card strong {
+  display: block;
+  margin-top: 0.8rem;
+  color: white;
+  font-family: var(--mono);
+  font-size: clamp(1.65rem, 3vw, 2.3rem);
+}
+
+.metric-card small {
+  color: var(--muted);
+}
+
+.chart-panel {
+  min-height: 21rem;
+  padding: 1rem;
+}
+
+.chart-panel canvas {
+  width: 100% !important;
+  max-height: 18rem;
+}
+
+.control-panel {
+  padding: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.field label {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+select,
+input[type="range"] {
+  width: 100%;
+}
+
+select {
+  min-height: 2.7rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #0d1422;
+  color: var(--text);
+  padding: 0 0.75rem;
+}
+
+input[type="range"] {
+  accent-color: var(--green);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  padding: 0.45rem 0.6rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+}
+
+.tab-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tab-button {
+  padding: 0.65rem 0.8rem;
+  color: var(--muted);
+}
+
+.tab-button.active {
+  border-color: rgba(0, 255, 136, 0.42);
+  background: rgba(0, 255, 136, 0.11);
+  color: var(--text);
+}
+
+.pdf-viewer {
+  overflow: hidden;
+  min-height: calc(100vh - 12rem);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Fullscreen overlay ── */
+.pdf-viewer.fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  min-height: 100vh;
+  border-radius: 0;
+  border: none;
+  background: var(--bg);
+}
+
+.pdf-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.7rem;
+  border-bottom: 1px solid var(--line);
+  background: rgba(8, 12, 21, 0.72);
+}
+
+.pdf-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.pdf-shell {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+}
+
+.pdf-toc {
+  overflow-y: auto;
+  border-right: 1px solid var(--line);
+  padding: 0.65rem;
+}
+
+.pdf-toc button {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.35rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--muted);
+  text-align: left;
+  padding: 0.55rem;
+}
+
+.pdf-toc button:hover,
+.pdf-toc button.active {
+  background: rgba(0, 180, 216, 0.12);
+  color: var(--text);
+}
+
+.pdf-stage {
+  position: relative;
+  overflow: auto;
+  background: #111827;
+  padding: 1rem;
+}
+
+.pdf-stage.light {
+  background: #dbe7f5;
+}
+
+.pdf-stage canvas {
+  display: block;
+  max-width: 100%;
+  margin: 0 auto;
+  border-radius: 4px;
+  box-shadow: 0 16px 60px rgba(0, 0, 0, 0.42);
+}
+
+.progress-track {
+  width: 100%;
+  height: 0.25rem;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--green), var(--blue), var(--purple));
+  transition: width 180ms ease;
+}
+
+/* Fullscreen button */
+.pdf-fullscreen-btn {
+  font-size: 1.2rem;
+  transition: 200ms ease;
+}
+
+.pdf-fullscreen-btn:hover {
+  border-color: var(--green);
+  color: var(--green);
+  box-shadow: 0 0 16px rgba(0, 255, 136, 0.3);
+}
+
+/* Fullscreen overrides */
+.pdf-viewer.fullscreen .pdf-shell {
+  height: calc(100vh - 3.5rem);
+}
+
+.pdf-viewer.fullscreen .pdf-toc {
+  height: calc(100vh - 3.5rem);
+}
+
+.pdf-viewer.fullscreen .pdf-stage {
+  height: calc(100vh - 3.5rem);
+}
+
+/* Fit-to-page icon button */
+[data-pdf-fit] {
+  font-size: 1.1rem;
+}
+
+@media (max-width: 980px) {
+  .grid.cols-2,
+  .grid.cols-3,
+  .grid.cols-4,
+  .pdf-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .pdf-toc {
+    display: flex;
+    max-height: none;
+    overflow: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .pdf-toc button {
+    min-width: 8rem;
+  }
+}

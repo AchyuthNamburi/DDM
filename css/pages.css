@@ -1,0 +1,321 @@
+.hero {
+  position: relative;
+  min-height: calc(100vh - 5rem);
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  padding-bottom: 4rem;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 255, 136, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 180, 216, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, black 58%, transparent);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  width: min(880px, 100%);
+}
+
+.hero p {
+  max-width: 50rem;
+  font-size: 1.08rem;
+}
+
+.module-grid {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.module-card {
+  min-height: 11rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  transition: 180ms ease;
+}
+
+.module-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 255, 136, 0.42);
+}
+
+.module-card b {
+  display: block;
+  margin: 0.8rem 0 0.35rem;
+  color: white;
+}
+
+.module-card span {
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 22rem minmax(0, 1fr);
+  gap: 1rem;
+}
+
+#map {
+  min-height: 30rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.map-marker {
+  border: 2px solid white;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 20px currentColor;
+}
+
+.map-marker.active {
+  animation: pulse 1.6s ease infinite;
+  background: var(--alert);
+}
+
+.hadoop-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(24rem, 0.75fr);
+  gap: 1rem;
+}
+
+.pipeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.7rem;
+  overflow: hidden;
+}
+
+.pipeline::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 5%;
+  width: 90%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--green), var(--blue), var(--purple), transparent);
+}
+
+.pipeline::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 2px);
+  left: 0;
+  width: 8rem;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.7);
+  filter: blur(4px);
+  animation: flow 3s linear infinite;
+}
+
+.pipeline-node {
+  position: relative;
+  z-index: 1;
+  min-height: 5rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(0, 180, 216, 0.32);
+  border-radius: var(--radius);
+  background: var(--panel-strong);
+  color: white;
+  font-weight: 800;
+  text-align: center;
+  padding: 0.8rem;
+}
+
+.insight-card {
+  padding: 1rem;
+}
+
+.insight-card strong {
+  display: block;
+  margin: 0.45rem 0;
+}
+
+.heatmap {
+  display: grid;
+  grid-template-columns: 7rem repeat(12, minmax(1.8rem, 1fr));
+  gap: 2px;
+  overflow: auto;
+}
+
+.heat-cell {
+  min-height: 1.8rem;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  color: white;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+}
+
+.heat-label {
+  color: var(--muted);
+  font-size: 0.7rem;
+  padding: 0.25rem;
+}
+
+.algorithm-card {
+  padding: 1rem;
+  min-height: 13rem;
+  transition: 180ms ease;
+}
+
+.algorithm-card.active,
+.algorithm-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--green);
+}
+
+.algorithm-icon {
+  width: 2.8rem;
+  height: 2.8rem;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius);
+  font-family: var(--mono);
+  font-weight: 900;
+}
+
+.algorithm-detail,
+.amoso-detail {
+  padding: 1rem;
+}
+
+.flowchart {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.flowchart span {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.65rem;
+}
+
+.amoso-pipeline {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.amoso-node {
+  min-height: 5.5rem;
+  border: 1px solid rgba(139, 92, 246, 0.36);
+  border-radius: var(--radius);
+  background: rgba(139, 92, 246, 0.1);
+  color: var(--text);
+  font-weight: 800;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.compare-table th,
+.compare-table td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.75rem;
+  color: var(--muted);
+  text-align: left;
+}
+
+.compare-table th {
+  color: white;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.simulation-layout {
+  display: grid;
+  grid-template-columns: 24rem minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.gauge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.gauge {
+  display: grid;
+  place-items: center;
+  min-height: 18rem;
+  padding: 1rem;
+  text-align: center;
+}
+
+.gauge-ring {
+  width: 12rem;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(var(--green) var(--value), rgba(255, 255, 255, 0.08) 0);
+}
+
+.gauge-ring strong {
+  width: 8rem;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #0f172a;
+  font-family: var(--mono);
+  font-size: 1.5rem;
+}
+
+/* Theory page - allow PDF viewer to fill the available height */
+.theory-page {
+  padding-bottom: 0;
+}
+
+.theory-page #theory-viewer {
+  min-height: calc(100vh - 16rem);
+}
+
+@media (max-width: 1100px) {
+  .module-grid,
+  .dashboard-layout,
+  .hadoop-layout,
+  .simulation-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .module-grid,
+  .amoso-pipeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .module-grid,
+  .gauge-grid,
+  .pipeline,
+  .amoso-pipeline {
+    grid-template-columns: 1fr;
+  }
+}

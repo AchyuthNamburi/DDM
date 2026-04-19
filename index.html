@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Data-Driven Sustainability Intelligence Platform</title>
+    <meta name="description" content="Unified sustainability intelligence platform with Hadoop MapReduce analytics, PDF theory hub, algorithm visualizations, and simulation mode.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="Home">
+          <span class="brand-mark">DDM</span>
+          <span>
+            <strong>Sustainability Intelligence</strong>
+            <small>Hadoop + AI + Theory</small>
+          </span>
+        </a>
+        <button class="nav-toggle icon-button" id="nav-toggle" aria-label="Toggle navigation">☰</button>
+        <nav class="nav" id="main-nav" aria-label="Primary navigation">
+          <a href="#home" data-route="home">Home</a>
+          <a href="#dashboard" data-route="dashboard">Dashboard</a>
+          <a href="#hadoop" data-route="hadoop">Hadoop Analysis</a>
+          <a href="#algorithms" data-route="algorithms">Algorithms</a>
+          <a href="#theory" data-route="theory">Theory</a>
+          <a href="#simulation" data-route="simulation">Simulation</a>
+          <a href="#about" data-route="about">About</a>
+        </nav>
+      </header>
+
+      <main id="app" class="app" tabindex="-1">
+        <section class="loading-view">
+          <div class="loader"></div>
+          <p>Loading sustainability intelligence workspace...</p>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
